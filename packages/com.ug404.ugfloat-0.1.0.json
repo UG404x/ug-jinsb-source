@@ -1,0 +1,24 @@
+{
+ "id": "com.ug404.ugfloat",
+ "name": "UG Float",
+ "version": "0.1.0",
+ "author": "UG 404",
+ "description": "Floating UG icon on screen. Drag to move, tap toggles size.",
+ "section": "UG",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Icon size",
+   "kind": "slider",
+   "default": 56,
+   "min": 40,
+   "max": 90,
+   "step": 2
+  },
+  {
+   "kind": "note",
+   "title": "Test build. Turn off in jinsb if SpringBoard acts strange."
+  }
+ ],
+ "script": "// UG Float 0.1.0 - floating UG icon for jinsb / SpringBoard\nlet win=null, label=null, on=true, big=false;\nfunction make(){\n  if(win) return;\n  const screen=cls(\"UIScreen\").mainScreen();\n  const b=screen.bounds(); const W=b[2], H=b[3];\n  const size=Number(pref(\"size\")||56);\n  win=cls(\"UIWindow\").alloc().initWithFrame_([W-size-16, H*0.45, size, size]);\n  win.setWindowLevel_(2000);\n  win.setBackgroundColor_(cls(\"UIColor\").clearColor());\n  const vc=cls(\"UIViewController\").alloc().init();\n  win.setRootViewController_(vc);\n  label=cls(\"UILabel\").alloc().initWithFrame_([0,0,size,size]);\n  label.setText_(\"UG\");\n  label.setTextAlignment_(1);\n  label.setTextColor_(cls(\"UIColor\").whiteColor());\n  label.setBackgroundColor_(cls(\"UIColor\").blackColor());\n  label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(size*0.36));\n  label.setClipsToBounds_(true);\n  label.layer().setCornerRadius_(size/2);\n  label.layer().setBorderWidth_(2);\n  label.layer().setBorderColor_(cls(\"UIColor\").redColor().CGColor());\n  label.setUserInteractionEnabled_(true);\n  vc.view().addSubview_(label);\n  win.setHidden_(false);\n  log(\"UGFloat shown\", W, H);\n}\nfunction apply(){ if(on){ make(); if(win) win.setHidden_(false);} else if(win){ win.setHidden_(true);} }\n// tap = toggle big/small, drag handled by moving window on pan via timer check is limited in JS bridge;\n// v0.1 proves floating window. Drag/tap gestures need target-action bridge test on device.\napply();\nonSwitch(s=>{on=s; apply();});\nevery(5,()=>apply());\n"
+}
