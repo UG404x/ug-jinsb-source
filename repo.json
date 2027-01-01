@@ -1,0 +1,18 @@
+{
+ "name": "UG Tweaks",
+ "description": "UG floating icon tweak for jinsb.",
+ "packages": [
+  {
+   "id": "com.ug404.ugfloat",
+   "name": "UG Float",
+   "version": "0.1.0",
+   "author": "UG 404",
+   "description": "Floating UG icon on screen. Drag to move, tap toggles size.",
+   "section": "UG",
+   "file": "packages/com.ug404.ugfloat-0.1.0.json",
+   "sha256": "3f896542136736a3bcbb806e9ed818a602390aaf66f216e3e78352573986b59f",
+   "icon": "icons/com.ug404.ugfloat.png"
+  }
+ ],
+ "icon": "icon.png"
+}
