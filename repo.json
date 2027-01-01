@@ -5,12 +5,12 @@
   {
    "id": "com.ug404.ugfloat",
    "name": "UG Float",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "author": "UG 404",
    "description": "Floating UG icon on screen. Drag to move, tap toggles size.",
    "section": "UG",
-   "file": "packages/com.ug404.ugfloat-0.2.0.json",
-   "sha256": "2a069e76d0d6a01867d943bab7b394d3d066a85f114d1820f7df2b986194752e",
+   "file": "packages/com.ug404.ugfloat-0.3.0.json",
+   "sha256": "1a5b5c3113ce76879a5fb03f3650f66d9452a1694261e1296b2293f515e00697",
    "icon": "icons/com.ug404.ugfloat.png"
   }
  ],
