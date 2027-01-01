@@ -1,0 +1,24 @@
+{
+ "id": "com.ug404.ugfloat",
+ "name": "UG Float",
+ "version": "0.3.0",
+ "author": "UG 404",
+ "description": "Floating UG icon on screen. Drag to move, tap toggles size.",
+ "section": "UG",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Icon size",
+   "kind": "slider",
+   "default": 56,
+   "min": 40,
+   "max": 90,
+   "step": 2
+  },
+  {
+   "kind": "note",
+   "title": "Test build. Turn off in jinsb if SpringBoard acts strange."
+  }
+ ],
+ "script": "// UG Float 0.3.0 - attach to existing SpringBoard view, no new window\nlet label=null,on=true;\nfunction host(){\n  const docks=views(\"SBFloatingDockPlatterView\");\n  if(docks.length && docks[0].superview()) return docks[0].superview();\n  const icons=views(\"SBIconView\");\n  if(icons.length && icons[0].superview() && icons[0].superview().superview()) return icons[0].superview().superview();\n  return null;\n}\nfunction apply(){\n  const h=host(); if(!h){log(\"UGFloat no host\");return;}\n  const size=Number(pref(\"size\")||56);\n  if(!label){\n    label=cls(\"UILabel\").alloc().initWithFrame_([0,0,size,size]);\n    label.setText_(\"UG\"); label.setTextAlignment_(1);\n    label.setTextColor_(cls(\"UIColor\").whiteColor());\n    label.setBackgroundColor_(cls(\"UIColor\").redColor());\n    label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(size*0.36));\n    label.setClipsToBounds_(true); label.layer().setCornerRadius_(size/2);\n    label.layer().setZPosition_(9999);\n  }\n  if(label.superview()!==h) h.addSubview_(label);\n  const b=cls(\"UIScreen\").mainScreen().bounds();\n  label.setFrame_([b[2]-size-16,b[3]*0.45,size,size]);\n  label.setHidden_(!on);\n  log(\"UGFloat v3 host\", String(h.class()), b[2], b[3]);\n}\napply(); onSwitch(s=>{on=s;apply();}); every(5,apply);\n"
+}
