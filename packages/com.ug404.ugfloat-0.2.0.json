@@ -1,0 +1,24 @@
+{
+ "id": "com.ug404.ugfloat",
+ "name": "UG Float",
+ "version": "0.2.0",
+ "author": "UG 404",
+ "description": "Floating UG icon on screen. Drag to move, tap toggles size.",
+ "section": "UG",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Icon size",
+   "kind": "slider",
+   "default": 56,
+   "min": 40,
+   "max": 90,
+   "step": 2
+  },
+  {
+   "kind": "note",
+   "title": "Test build. Turn off in jinsb if SpringBoard acts strange."
+  }
+ ],
+ "script": "// UG Float 0.2.0\nlet win=null,label=null,on=true;\nfunction scene(){\n  const app=cls(\"UIApplication\").sharedApplication();\n  const scenes=app.connectedScenes().allObjects();\n  for(let i=0;i<scenes.count();i++){ const s=scenes.objectAtIndex_(i); if(s.activationState && s.activationState()==0) return s; }\n  return scenes.count()?scenes.objectAtIndex_(0):null;\n}\nfunction make(){\n  if(win) return;\n  const b=cls(\"UIScreen\").mainScreen().bounds(); const W=b[2],H=b[3];\n  const size=Number(pref(\"size\")||56); const sc=scene();\n  win=sc?cls(\"UIWindow\").alloc().initWithWindowScene_(sc):cls(\"UIWindow\").alloc().initWithFrame_([0,0,W,H]);\n  win.setFrame_([W-size-16,H*0.45,size,size]);\n  win.setWindowLevel_(2000);\n  win.setBackgroundColor_(cls(\"UIColor\").clearColor());\n  const vc=cls(\"UIViewController\").alloc().init(); win.setRootViewController_(vc);\n  label=cls(\"UILabel\").alloc().initWithFrame_([0,0,size,size]);\n  label.setText_(\"UG\"); label.setTextAlignment_(1);\n  label.setTextColor_(cls(\"UIColor\").whiteColor());\n  label.setBackgroundColor_(cls(\"UIColor\").redColor());\n  label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(size*0.36));\n  label.setClipsToBounds_(true); label.layer().setCornerRadius_(size/2);\n  vc.view().addSubview_(label);\n  win.makeKeyAndVisible();\n  log(\"UGFloat v2 shown scene\", !!sc, W, H);\n}\nfunction apply(){ if(on){make(); if(win)win.setHidden_(false);} else if(win)win.setHidden_(true); }\napply(); onSwitch(s=>{on=s;apply();}); every(5,()=>apply());\n"
+}
