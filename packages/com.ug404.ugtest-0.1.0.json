@@ -1,0 +1,20 @@
+{
+ "id": "com.ug404.ugtest",
+ "name": "UG Test",
+ "version": "0.1.0",
+ "author": "UG 404",
+ "description": "Test tweak: hides page dots and fades icon labels. Proves tweak system works.",
+ "section": "UG",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Label opacity",
+   "kind": "slider",
+   "default": 50,
+   "min": 0,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "// UG Test - known-working pattern from NoPageDots + LabelFade\nhook(\"SBIconView\",\"setIconLabelAlpha:\",(self,orig,alpha)=>{orig(alpha*Number(pref(\"opacity\")||50)/100);});\nfunction apply(){\n for(const dots of views(\"SBIconListPageControl\")){whenGone(dots,\"setHidden:\",0);dots.setHidden_(true);}\n for(const icon of views(\"SBIconView\")) icon.setIconLabelAlpha_(1);\n log(\"UGTest applied\");\n}\napply(); onPrefs(apply); every(5,apply);\n"
+}
