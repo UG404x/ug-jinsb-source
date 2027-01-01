@@ -1,18 +1,1 @@
-{
- "name": "UG Tweaks",
- "description": "UG floating icon tweak for jinsb.",
- "packages": [
-  {
-   "id": "com.ug404.ugfloat",
-   "name": "UG Float",
-   "version": "0.3.0",
-   "author": "UG 404",
-   "description": "Floating UG icon on screen. Drag to move, tap toggles size.",
-   "section": "UG",
-   "file": "packages/com.ug404.ugfloat-0.3.0.json",
-   "sha256": "1a5b5c3113ce76879a5fb03f3650f66d9452a1694261e1296b2293f515e00697",
-   "icon": "icons/com.ug404.ugfloat.png"
-  }
- ],
- "icon": "icon.png"
-}
+{"name":"UG Tweaks","description":"UG floating icon tweak for jinsb.","packages":[{"id":"com.ug404.ugfloat","name":"UG Float","version":"0.4.0","author":"UG 404","description":"Floating UG icon on screen. Drag to move, tap toggles size.","section":"UG","file":"packages/com.ug404.ugfloat-0.4.0.json","sha256":"5716d60f1724a43b0fcc170944701ffe98724ee32fddd2ed88df2dcb51622db1","icon":"icons/com.ug404.ugfloat.png"},{"id":"com.ug404.ugtest","name":"UG Test","version":"0.1.0","author":"UG 404","description":"Test tweak: hides page dots and fades icon labels. Proves tweak system works.","section":"UG","file":"packages/com.ug404.ugtest-0.1.0.json","sha256":"d70f0f825809c82241c12b3ba05de0162e5289ed192af4bb9610382d04315bf5","icon":"icons/com.ug404.ugtest.png"}],"icon":"icon.png"}
