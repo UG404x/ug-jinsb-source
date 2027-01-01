@@ -1,0 +1,24 @@
+{
+ "id": "com.ug404.ugfloat",
+ "name": "UG Float",
+ "version": "0.4.0",
+ "author": "UG 404",
+ "description": "Floating UG icon on screen. Drag to move, tap toggles size.",
+ "section": "UG",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Icon size",
+   "kind": "slider",
+   "default": 56,
+   "min": 40,
+   "max": 90,
+   "step": 2
+  },
+  {
+   "kind": "note",
+   "title": "Test build. Turn off in jinsb if SpringBoard acts strange."
+  }
+ ],
+ "script": "// UG Float 0.4.0 - attach to status bar host (always visible), big test\nlet label=null,on=true;\nfunction apply(){\n  const bars=views(\"UIStatusBarWindow\").concat(views(\"_UIStatusBar\"));\n  let h=bars.length?bars[0]:null;\n  if(!h){ const icons=views(\"SBIconView\"); if(icons.length) h=icons[0].window(); }\n  if(!h){log(\"UGFloat no window host\");return;}\n  const size=70;\n  if(!label){\n    label=cls(\"UILabel\").alloc().initWithFrame_([0,0,size,size]);\n    label.setText_(\"UG\"); label.setTextAlignment_(1);\n    label.setTextColor_(cls(\"UIColor\").whiteColor());\n    label.setBackgroundColor_(cls(\"UIColor\").redColor());\n    label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(28));\n    label.setClipsToBounds_(true); label.layer().setCornerRadius_(35);\n    label.layer().setZPosition_(99999);\n  }\n  if(label.superview()!==h) h.addSubview_(label);\n  h.bringSubviewToFront_(label);\n  label.setFrame_([344,400,size,size]);\n  label.setHidden_(!on); label.setAlpha_(1);\n  log(\"UGFloat v4 host\",String(h.class()),h.frame());\n}\napply(); onSwitch(s=>{on=s;apply();}); every(3,apply);\n"
+}
